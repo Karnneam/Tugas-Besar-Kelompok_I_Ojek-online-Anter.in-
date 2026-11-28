@@ -17,8 +17,8 @@ struct Pesanan
     float ratingPerjalanan;
 };
 
-typedef Pesanan infotypeBST;                        // variabel alias untuk info
-typedef struct nodePesanan *addressNodePesanan;    // variabel alias untuk pointer
+typedef Pesanan infotypeBST;
+typedef struct nodePesanan *addressNodePesanan;
 
 // kerangka dari elemen node
 struct nodePesanan
