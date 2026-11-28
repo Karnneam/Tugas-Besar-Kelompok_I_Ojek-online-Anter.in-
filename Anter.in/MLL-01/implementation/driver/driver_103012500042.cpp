@@ -1,1 +1,95 @@
+#include "../../header/driver.h"
 
+
+/* ------- Delete ---------- */
+
+void deleteFirst(ListDriver &LD, addressD &P){
+    P = LD.first;
+    if (P == nullptr){
+        return;
+    }
+    if (LD.first == LD.last){
+        LD.first = nullptr;
+        LD.last = nullptr;
+    } else {
+        LD.first = P->next;
+        LD.first->prev = nullptr;
+    }
+    P->next = nullptr;
+    P->prev = nullptr;
+}
+
+void deleteLast(ListDriver &LD, addressD &P){
+    P = LD.last;
+    if (P == nullptr){
+        return;
+    }
+    if (LD.first == LD.last){
+        LD.first = nullptr;
+        LD.last = nullptr;
+    } else {
+        LD.last = P->prev;
+        LD.last->next = nullptr;
+    }
+    P->next = nullptr;
+    P->prev = nullptr;
+}
+
+void deleteAfter(ListDriver &LD, addressD Prec, addressD &P){
+    if (Prec == nullptr || Prec->next == nullptr){
+        P = nullptr;
+        return;
+    }
+    P = Prec->next;
+    if (P == LD.last){
+        LD.last = Prec;
+        Prec->next = nullptr;
+    } else {
+        Prec->next = P->next;
+        P->next->prev = Prec;
+    }
+    P->next = nullptr;
+    P->prev = nullptr;
+}
+
+/* ---------- Tampil, referensi, dan input ---------- */
+
+void printInfo(ListDriver LD){
+    if (isEmpty(LD)){
+        cout << "(belum ada data driver)\n";
+        return;
+    }
+    addressD P = LD.first;
+    int no = 1;
+    while (P != nullptr){
+        cout << no << ". [" << P->info.idDriver << "] " << P->info.nama
+             << " | " << P->info.noKendaraan << " (" << P->info.jenisKendaraan << ")"
+             << " | rating " << (int)(P->info.rating * 100 + 0.5f) / 100.0f << "\n";
+        printInfo(P->LHL);
+        P = P->next;
+        no++;
+    }
+}
+
+bool isReferenced(ListDriver LD, addressP child){
+    addressD D = LD.first;
+    while (D != nullptr){
+        addressHL R = D->LHL.first;
+        while (R != nullptr){
+            if (R->child == child){
+                return true;
+            }
+            R = R->next;
+        }
+        D = D->next;
+    }
+    return false;
+}
+
+void inputData(infotypeD &data){
+    data.idDriver       = bacaTeks("ID driver         : ");
+    data.nama           = bacaTeks("Nama              : ");
+    data.noKendaraan    = bacaTeks("Nomor kendaraan   : ");
+    data.jenisKendaraan = bacaTeks("Jenis kendaraan   : ");
+    data.rating         = bacaFloat("Rating (0 - 5)     : ", 0.0f,5.0f);
+}
