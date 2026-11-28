@@ -1,8 +1,5 @@
 #include "../../header/driver.h"
 
-
-/* ------- Delete ---------- */
-
 void deleteFirst(ListDriver &LD, addressD &P){
     P = LD.first;
     if (P == nullptr){
@@ -51,8 +48,6 @@ void deleteAfter(ListDriver &LD, addressD Prec, addressD &P){
     P->next = nullptr;
     P->prev = nullptr;
 }
-
-/* ---------- Tampil, referensi, dan input ---------- */
 
 void printInfo(ListDriver LD){
     if (isEmpty(LD)){
