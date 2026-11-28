@@ -1,7 +1,5 @@
 #include "layanan.h"
 
-/* ---------- Primitif list ---------- */
-
 bool isEmpty(ListHubunganLayanan LHL){
     return LHL.first == nullptr;
 }
@@ -19,7 +17,6 @@ addressHL createElemen(infotypeHL x, addressP pPenumpang){
 }
 
 void dealokasi(addressHL &P){
-    // hanya elemen relasi yang dihapus, penumpang yang ditunjuk child tetap ada
     delete P;
     P = nullptr;
 }
@@ -32,8 +29,6 @@ addressHL findElm(ListHubunganLayanan LHL, string idPenumpang){
     return P;
 }
 
-/* ---------- Insert ---------- */
-
 void insertFirst(ListHubunganLayanan &LHL, addressHL P){
     if (P == nullptr){
         return;
@@ -43,7 +38,6 @@ void insertFirst(ListHubunganLayanan &LHL, addressHL P){
 }
 
 void insertAfter(ListHubunganLayanan &LHL, addressHL Prec, addressHL P){
-    // Prec harus elemen yang ada di list; jika nullptr tidak ada yang dilakukan
     if (Prec == nullptr || P == nullptr){
         return;
     }
