@@ -12,7 +12,7 @@ struct Pesanan
     string tanggal;
     string lokasiJemput;
     string lokasiTujuan;
-    float jarak;                 // Key BST
+    float jarak;                 // Key BS
     int tarif;
     float ratingPerjalanan;
 };
@@ -20,7 +20,6 @@ struct Pesanan
 typedef Pesanan infotypeBST;
 typedef struct nodePesanan *addressNodePesanan;
 
-// kerangka dari elemen node
 struct nodePesanan
 {
     infotypeBST info;
@@ -28,7 +27,6 @@ struct nodePesanan
     addressNodePesanan right;
 };
 
-// kerangka dari BST
 struct BST
 {
     addressNodePesanan root;

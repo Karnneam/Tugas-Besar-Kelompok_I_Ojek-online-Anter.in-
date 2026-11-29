@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include "../header/pesananBST.h"
 
 void printInfo(addressNodePesanan P){
@@ -112,3 +113,6 @@ int treeHeight(addressNodePesanan root){
     }
     return terbesar + 1;
 }
+=======
+
+>>>>>>> 49a815b1547a548d5d40dc2d7a129e442b1e9176
