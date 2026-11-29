@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 #include "../header/pesananBST.h"
 
 void deleteNode(BST &T, addressNodePesanan &P){
@@ -120,6 +119,3 @@ void inputData(infotypeBST &data){
     cout << "Tarif (otomatis)       : Rp " << data.tarif << "\n";
     data.ratingPerjalanan = bacaFloat("Rating perjalanan (0-5) : ", 0.0f, 5.0f);
 }
-=======
->>>>>>> 49a815b1547a548d5d40dc2d7a129e442b1e9176
-
