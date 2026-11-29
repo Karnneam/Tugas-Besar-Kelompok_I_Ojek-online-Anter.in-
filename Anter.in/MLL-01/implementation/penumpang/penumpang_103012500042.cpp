@@ -33,8 +33,6 @@ void deleteAfter(ListPenumpang &LP, addressP Prec, addressP &P){
     }
 }
 
-/* ---------- Tampil dan input ---------- */
-
 void printInfo(ListPenumpang LP){
     if (isEmpty(LP)){
         cout << "(belum ada data penumpang)\n";

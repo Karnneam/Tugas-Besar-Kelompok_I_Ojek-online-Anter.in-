@@ -37,9 +37,8 @@ void insertFirst(ListHubunganLayanan &LHL, addressHL P){
 }
 
 void insertAfter(ListHubunganLayanan &LHL, addressHL Prec, addressHL P){
-    if (Prec != nullptr && P != nullptr){
-        P->next = Prec->next;
-        Prec->next = P;
+    if (Prec == nullptr || P == nullptr){
+        return;
     }
 }
 
