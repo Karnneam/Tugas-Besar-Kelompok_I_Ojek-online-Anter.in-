@@ -51,8 +51,3 @@ void printInfo(ListHubunganLayanan LHL){
         }
     }
 }
-
-void inputData(infotypeHL &data){
-    data.jumlahPerjalanan = bacaInt("Jumlah perjalanan             : ", 0, 1000000);
-    data.tanggalTerakhir  = bacaTeks("Tanggal terakhir (DD-MM-YYYY) : ");
-}

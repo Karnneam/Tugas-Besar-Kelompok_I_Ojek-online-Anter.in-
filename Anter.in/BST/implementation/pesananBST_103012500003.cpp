@@ -1,5 +1,17 @@
 #include "../header/pesananBST.h"
 
+void printInfo(addressNodePesanan P){
+    if (P == nullptr){
+        return;
+    }
+    cout << "Jarak " << P->info.jarak << " km"
+         << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
+         << " | " << P->info.tanggal
+         << " | " << P->info.lokasiJemput << " -> " << P->info.lokasiTujuan
+         << " | Rp " << P->info.tarif
+         << " | rating " << P->info.ratingPerjalanan << "\n";
+}
+
 void deleteNode(BST &T, addressNodePesanan &P){
     addressNodePesanan par = nullptr;
     addressNodePesanan cur = nullptr;
@@ -103,16 +115,4 @@ int countNode(addressNodePesanan root){
         return 0;
     }
     return 1 + countNode(root->left) + countNode(root->right);
-}
-
-void inputData(infotypeBST &data){
-    data.idDriver     = bacaTeks("ID driver              : ");
-    data.idPenumpang  = bacaTeks("ID penumpang           : ");
-    data.tanggal      = bacaTeks("Tanggal (DD-MM-YYYY)   : ");
-    data.lokasiJemput = bacaTeks("Lokasi penjemputan     : ");
-    data.lokasiTujuan = bacaTeks("Lokasi tujuan          : ");
-    data.jarak        = bacaFloat("Jarak (km)             : ", 0.1f, 100000.0f);
-    data.tarif        = hitungTarif(data.jarak);
-    cout << "Tarif (otomatis)       : Rp " << data.tarif << "\n";
-    data.ratingPerjalanan = bacaFloat("Rating perjalanan (0-5) : ", 0.0f, 5.0f);
 }

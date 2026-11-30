@@ -1,17 +1,5 @@
 #include "../header/pesananBST.h"
 
-void printInfo(addressNodePesanan P){
-    if (P == nullptr){
-        return;
-    }
-    cout << "Jarak " << P->info.jarak << " km"
-         << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
-         << " | " << P->info.tanggal
-         << " | " << P->info.lokasiJemput << " -> " << P->info.lokasiTujuan
-         << " | Rp " << P->info.tarif
-         << " | rating " << P->info.ratingPerjalanan << "\n";
-}
-
 bool isBefore(infotypeBST a, infotypeBST b){
     return a.jarak < b.jarak;
 }
