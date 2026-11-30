@@ -27,28 +27,28 @@ void deleteLast(ListHubunganLayanan &LHL, addressHL &P){
 void deleteAfter(ListHubunganLayanan &LHL, addressHL Prec, addressHL &P){
     if (Prec == nullptr || Prec->next == nullptr){
         P = nullptr;
-        return;
+    } else {
+        P = Prec->next;
+        Prec->next = P->next;
+        P->next = nullptr;
     }
-    P = Prec->next;
-    Prec->next = P->next;
-    P->next = nullptr;
 }
 
 void printInfo(ListHubunganLayanan LHL){
     if (isEmpty(LHL)){
         cout << "    (belum ada penumpang yang dilayani)\n";
-        return;
-    }
-    addressHL P = LHL.first;
-    while (P != nullptr){
-        if (P->child != nullptr){
-            cout << "    - [" << P->child->info.idPenumpang << "] " << P->child->info.nama;
-        } else {
-            cout << "    - (data penumpang tidak ditemukan)";
+    } else {
+        addressHL P = LHL.first;
+        while (P != nullptr){
+            if (P->child != nullptr){
+                cout << "    - [" << P->child->info.idPenumpang << "] " << P->child->info.nama;
+            } else {
+                cout << "    - (data penumpang tidak ditemukan)";
+            }
+            cout << " | " << P->info.jumlahPerjalanan << "x perjalanan"
+                 << " | terakhir dilayani: " << P->info.tanggalTerakhir << "\n";
+            P = P->next;
         }
-        cout << " | " << P->info.jumlahPerjalanan << "x perjalanan"
-             << " | terakhir dilayani: " << P->info.tanggalTerakhir << "\n";
-        P = P->next;
     }
 }
 

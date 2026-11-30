@@ -1,12 +1,12 @@
 #include "../header/pesananBST.h"
 
 void deleteNode(BST &T, addressNodePesanan &P){
-    if (P == nullptr || isEmpty(T)){
-        return;
+    addressNodePesanan par = nullptr;
+    addressNodePesanan cur = nullptr;
+    if (P != nullptr){
+        cur = T.root;
     }
 
-    addressNodePesanan par = nullptr;
-    addressNodePesanan cur = T.root;
     while (cur != nullptr && cur != P){
         par = cur;
         if (isBefore(P->info, cur->info)){
@@ -15,42 +15,39 @@ void deleteNode(BST &T, addressNodePesanan &P){
             cur = cur->right;
         }
     }
-    if (cur == nullptr){
-        return;
-    }
 
-    addressNodePesanan pengganti;
-    if (P->left == nullptr){
-        pengganti = P->right;
-    }
-    else if (P->right == nullptr) {
-        pengganti = P->left;
-    }
-    else {
-        addressNodePesanan parSucc = P;
-        addressNodePesanan succ = P->right;
-        while (succ->left != nullptr) {
-            parSucc = succ;
-            succ = succ->left;
+    if (cur != nullptr){
+        addressNodePesanan pengganti;
+        if (P->left == nullptr){
+            pengganti = P->right;
+        } else if (P->right == nullptr){
+            pengganti = P->left;
+        } else {
+            addressNodePesanan parSucc = P;
+            addressNodePesanan succ = P->right;
+            while (succ->left != nullptr){
+                parSucc = succ;
+                succ = succ->left;
+            }
+            if (parSucc != P){
+                parSucc->left = succ->right;
+                succ->right = P->right;
+            }
+            succ->left = P->left;
+            pengganti = succ;
         }
-        if (parSucc != P) {
-            parSucc->left = succ->right;
-            succ->right = P->right;
+
+        if (par == nullptr){
+            T.root = pengganti;
+        } else if (par->left == P){
+            par->left = pengganti;
+        } else {
+            par->right = pengganti;
         }
-        succ->left = P->left;
-        pengganti = succ;
-    }
 
-    if (par == nullptr){
-        T.root = pengganti;
-    } else if (par->left == P) {
-        par->left = pengganti;
-    } else {
-        par->right = pengganti;
+        P->left = nullptr;
+        P->right = nullptr;
     }
-
-    P->left = nullptr;
-    P->right = nullptr;
 }
 
 void deleteNodeByKey(BST &T, float jarak){
