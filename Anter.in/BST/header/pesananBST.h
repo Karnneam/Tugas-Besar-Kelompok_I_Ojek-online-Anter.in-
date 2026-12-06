@@ -12,7 +12,7 @@ struct Pesanan
     string tanggal;
     string lokasiJemput;
     string lokasiTujuan;
-    float jarak;                 // Key BS
+    float jarak;                 // Key BST
     int tarif;
     float ratingPerjalanan;
 };
@@ -107,6 +107,10 @@ int treeHeight(addressNodePesanan root);
 int countNode(addressNodePesanan root);
 /* I.S. terdefinisi root BST T
    F.S. mengembalikan jumlah node dalam BST */
+
+void printInfo(addressNodePesanan P);
+/* I.S. node P terdefinisi
+   F.S. menampilkan satu record pesanan perjalanan dalam satu baris */
 
 void inputData(infotypeBST &data);
 /* I.S. ~
