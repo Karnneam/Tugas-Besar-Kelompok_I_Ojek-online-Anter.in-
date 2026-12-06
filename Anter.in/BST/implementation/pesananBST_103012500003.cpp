@@ -116,3 +116,22 @@ int countNode(addressNodePesanan root){
     }
     return 1 + countNode(root->left) + countNode(root->right);
 }
+
+void inputData(infotypeBST &data){
+    cout << "ID driver               : ";
+    cin >> data.idDriver;
+    cout << "ID penumpang            : ";
+    cin >> data.idPenumpang;
+    cout << "Tanggal (DD-MM-YYYY)    : ";
+    cin >> data.tanggal;
+    cout << "Lokasi penjemputan      : ";
+    cin >> data.lokasiJemput;
+    cout << "Lokasi tujuan           : ";
+    cin >> data.lokasiTujuan;
+    cout << "Jarak (km)              : ";
+    cin >> data.jarak;
+    data.tarif = hitungTarif(data.jarak);
+    cout << "Tarif (otomatis)        : Rp " << data.tarif << "\n";
+    cout << "Rating perjalanan (0-5) : ";
+    cin >> data.ratingPerjalanan;
+}

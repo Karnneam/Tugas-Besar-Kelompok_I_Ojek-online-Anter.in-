@@ -51,3 +51,10 @@ void printInfo(ListHubunganLayanan LHL){
         }
     }
 }
+
+void inputData(infotypeHL &data){
+    cout << "Jumlah perjalanan             : ";
+    cin >> data.jumlahPerjalanan;
+    cout << "Tanggal terakhir (DD-MM-YYYY) : ";
+    cin >> data.tanggalTerakhir;
+}
