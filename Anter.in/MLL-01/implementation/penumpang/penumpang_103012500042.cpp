@@ -1,36 +1,18 @@
 #include "../../header/penumpang.h"
 
-void deleteFirst(ListPenumpang &LP, addressP &P){
-    P = LP.first;
-    if (P != nullptr){
-        LP.first = P->next;
-        P->next= nullptr;
-    }
+bool isEmpty(ListPenumpang LP){
+    return LP.first == nullptr;
 }
 
-void deleteLast(ListPenumpang &LP, addressP &P){
-    if (isEmpty(LP)){
-        P = nullptr;
-    } else if (LP.first->next==nullptr){
-        deleteFirst(LP, P);
-    } else {
-        addressP Q = LP.first;
-        while (Q->next->next != nullptr){
-            Q = Q->next;
-        }
-        P = Q->next;
-        Q->next =nullptr;
-    }
+void CreateList(ListPenumpang &LP){
+    LP.first = nullptr;
 }
 
-void deleteAfter(ListPenumpang &LP, addressP Prec, addressP &P){
-    if (Prec == nullptr || Prec->next== nullptr){
-        P = nullptr;
-    } else {
-        P = Prec->next;
-        Prec->next= P->next;
-        P->next = nullptr;
-    }
+addressP createElemen(infotypeP x){
+    addressP P = new elmPenumpang;
+    P->info = x;
+    P->next = nullptr;
+    return P;
 }
 
 void printInfo(ListPenumpang LP){
@@ -48,11 +30,17 @@ void printInfo(ListPenumpang LP){
     }
 }
 
-void inputData(infotypeP &data){
-    cout << "ID penumpang  : ";
-    cin >> data.idPenumpang;
-    cout << "Nama          : ";
-    cin >> data.nama;
-    cout << "No. telepon   : ";
-    cin >> data.noTelepon;
+void insertLast(ListPenumpang &LP, addressP P){
+    if (P != nullptr){
+        if (isEmpty(LP)){
+            insertFirst(LP, P);
+        } else {
+            addressP Q = LP.first;
+            while (Q->next != nullptr){
+                Q = Q->next;
+            }
+            Q->next = P;
+            P->next = nullptr;
+        }
+    }
 }
