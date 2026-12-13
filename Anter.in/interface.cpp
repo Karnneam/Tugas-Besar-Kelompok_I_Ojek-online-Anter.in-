@@ -97,7 +97,7 @@
         cout << "Kendaraan          : " << P->info.noKendaraan << " (" << P->info.jenisKendaraan << ")\n";
         cout << "Rating             : " << (int)(P->info.rating * 100 + 0.5f) / 100.0f << "\n";
         cout << "Penumpang yang pernah dilayani:\n";
-        printInfo(P->LHL);
+        showInfo(P->LHL);
     }
 }
 
@@ -365,7 +365,7 @@
         cout << "Pesanan dengan jarak " << jarak << " km tidak ditemukan.\n";
     } else {
         cout << "Pesanan yang dihapus:\n";
-        printInfo(P);
+        showInfo(P);
         deleteNodeByKey(T, jarak);
         cout << "Pesanan berhasil dihapus.\n";
     }
@@ -382,7 +382,7 @@
         cout << "Pesanan dengan jarak " << jarak << " km tidak ditemukan.\n";
     } else {
         cout << "Pesanan ditemukan:\n";
-        printInfo(P);
+        showInfo(P);
     }
 }
 
@@ -406,9 +406,9 @@
         cout << "BST masih kosong.\n";
     } else {
         cout << "Jarak minimum  : ";
-        printInfo(findMin(T));
+        showInfo(findMin(T));
         cout << "Jarak maksimum : ";
-        printInfo(findMax(T));
+        showInfo(findMax(T));
         cout << "Tinggi pohon   : " << treeHeight(T.root) << "\n";
         cout << "Jumlah node    : " << countNode(T.root) << "\n";
     }
@@ -436,6 +436,7 @@ void menu(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 1. Fitur umum                              ||"<< endl;
     cout<< "|| 2. Fitur Khusus                            ||"<< endl;
+    cout<< "|| 3. Fitur Bonus                             ||"<< endl;
     cout<< "================================================"<< endl;
     cout<< "|| 0. Exit                                    ||"<< endl;
     cout<< "================================================"<< endl;
@@ -446,6 +447,9 @@ void menu(ListDriver &LD, ListPenumpang &LP, BST &T)
             break;
         case 2:
             menuFiturKhusus(LD,LP,T);
+            break;
+        case 3:
+            menuFiturBonus(LD,LP,T);
             break;
         case 0:
             break;
@@ -552,7 +556,7 @@ void menuFiturUmumDriver(ListDriver &LD, ListPenumpang &LP, BST &T)
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 8:
-            printInfo(LD);
+            showInfo(LD);
             system("pause");
             menuFiturUmumDriver(LD,LP,T);
             break;
@@ -623,7 +627,7 @@ void menuFiturUmumPenumpang(ListDriver &LD, ListPenumpang &LP, BST &T)
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 8:
-            printInfo(LP);
+            showInfo(LP);
             system("pause");
             menuFiturUmumPenumpang(LD,LP,T);
             break;
@@ -694,7 +698,7 @@ void menuFiturUmumLayanan(ListDriver &LD, ListPenumpang &LP, BST &T)
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 8:
-            printInfo(LD);
+            showInfo(LD);
             system("pause");
             menuFiturUmumLayanan(LD,LP,T);
             break;
@@ -823,5 +827,49 @@ void menuFiturKhusus(ListDriver &LD, ListPenumpang &LP, BST &T)
             break;
       default:
         menuFiturKhusus(LD,LP,T);
+    }
+}
+
+void menuFiturBonus(ListDriver &LD, ListPenumpang &LP, BST &T)
+/* I.S. list driver, list penumpang, dan BST terdefinisi
+   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+{
+    system("cls");
+    int pilih = 0;
+    cout<< "================================================"<< endl;
+    cout<< "||      Anter.in - Ojek Online                ||"<< endl;
+    cout<< "||        Fitur Tambahan (Bonus)              ||"<< endl;
+    cout<< "================================================"<< endl;
+    cout<< "|| 1. Penumpang dengan penggunaan layanan     ||"<< endl;
+    cout<< "||    terbanyak.                              ||"<< endl;
+    cout<< "|| 2. Rata-rata tarif perjalanan setiap       ||"<< endl;
+    cout<< "||    pengemudi.                              ||"<< endl;
+    cout<< "|| 3. Histori penggunaan layanan berdasarkan  ||"<< endl;
+    cout<< "||    pengemudi atau penumpang.               ||"<< endl;
+    cout<< "================================================"<< endl;
+    cout<< "|| 0. Kembali                                 ||"<< endl;
+    cout<< "================================================"<< endl;
+    cout<< "Pilih : "; cin>>pilih;
+    switch(pilih) {
+        case 1:
+            tampilPenumpangLayananTerbanyak(LD, LP);
+            system("pause");
+            menuFiturBonus(LD,LP,T);
+            break;
+        case 2:
+            tampilRataRataTarifDriver(LD, T);
+            system("pause");
+            menuFiturBonus(LD,LP,T);
+            break;
+        case 3:
+            tampilHistoriLayanan(LD, LP, T);
+            system("pause");
+            menuFiturBonus(LD,LP,T);
+            break;
+        case 0:
+            menu(LD,LP,T);
+            break;
+      default:
+        menuFiturBonus(LD,LP,T);
     }
 }
