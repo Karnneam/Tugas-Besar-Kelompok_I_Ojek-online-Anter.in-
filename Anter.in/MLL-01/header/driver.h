@@ -6,8 +6,7 @@
 
 using namespace std;
 
-struct Driver
-{
+struct Driver{
     string idDriver;
     string nama;
     string noKendaraan;
@@ -15,36 +14,29 @@ struct Driver
     float rating;
 };
 
-typedef Driver infotypeD;                    // variabel alias untuk info
-typedef struct elmDriver *addressD;          // variabel alias untuk pointer
+typedef Driver infotypeD;
+typedef struct elmDriver *addressD;
 
-// kerangka dari elemen list
-struct elmDriver
-{
+struct elmDriver{
     infotypeD info;
     ListHubunganLayanan LHL;
     addressD next;
     addressD prev;
 };
 
-// kerangka dari list
-struct ListDriver
-{
+struct ListDriver{
     addressD first;
     addressD last;
 };
 
-// pengecekan apakah list kosong
 bool isEmpty(ListDriver LD);
 /* I.S. list LD terdefinisi
    F.S. true jika list kosong dan false jika tidak kosong */
 
-// pembuatan list kosong
 void CreateList(ListDriver &LD);
 /* I.S. ~
    F.S. terbentuk list kosong */
 
-// manajemen memori
 addressD createElemen(infotypeD x);
 /* I.S. info driver x terdefinisi
    F.S. mengembalikan alamat elemen berisi x dengan prev/next NULL
@@ -55,12 +47,10 @@ void dealokasi(addressD &P);
    F.S. elemen driver dan seluruh elemen hubungan layanan relasinya di-dealokasi;
         elemen penumpang yang dirujuk tidak ikut dihapus */
 
-// pencarian sebuah elemen list
 addressD findElm(ListDriver LD, string idDriver);
 /* I.S. list LD dan ID driver terdefinisi
    F.S. mengembalikan alamat elemen driver yang cocok atau NULL jika tidak ditemukan */
 
-// penambahan elemen *
 void insertFirst(ListDriver &LD,addressD P);
 /* I.S. terdefinisi list LD yang mungkin kosong dan elemen list P
    F.S. menempatkan elemen beralamat P pada awal list */
@@ -73,7 +63,6 @@ void insertLast(ListDriver &LD, addressD P);
 /* I.S. terdefinisi list LD yang mungkin kosong dan elemen list P
    F.S. menempatkan elemen beralamat P pada akhir list */
 
-// penghapusan sebuah elemen
 void deleteFirst(ListDriver &LD,addressD &P);
 /* I.S. terdefinisi list LD yang mungkin kosong dan elemen list P
    F.S. P adalah alamat dari alamat elemen pertama list

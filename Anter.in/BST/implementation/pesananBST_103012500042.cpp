@@ -53,33 +53,31 @@ addressNodePesanan findNode(BST T, float jarak){
 }
 
 void insertNode(BST &T, addressNodePesanan P){
-    if (P == nullptr){
-        return;
-    }
-    P->left = nullptr;
-    P->right = nullptr;
+    if (P != nullptr){
+        P->left = nullptr;
+        P->right = nullptr;
 
-    if (isEmpty(T)){
-        T.root = P;
-        return;
-    }
-
-    addressNodePesanan cur = T.root;
-    bool selesai = false;
-    while (!selesai){
-        if (isBefore(P->info, cur->info)){
-            if (cur->left == nullptr){
-                cur->left = P;
-                selesai = true;
-            } else {
-                cur = cur->left;
-            }
+        if (isEmpty(T)){
+            T.root = P;
         } else {
-            if (cur->right == nullptr){
-                cur->right = P;
-                selesai = true;
-            } else {
-                cur = cur->right;
+            addressNodePesanan cur = T.root;
+            bool selesai = false;
+            while (!selesai){
+                if (isBefore(P->info, cur->info)){
+                    if (cur->left == nullptr){
+                        cur->left = P;
+                        selesai = true;
+                    } else {
+                        cur = cur->left;
+                    }
+                } else {
+                    if (cur->right == nullptr){
+                        cur->right = P;
+                        selesai = true;
+                    } else {
+                        cur = cur->right;
+                    }
+                }
             }
         }
     }

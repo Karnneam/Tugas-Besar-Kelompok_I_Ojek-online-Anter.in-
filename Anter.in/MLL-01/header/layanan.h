@@ -6,40 +6,32 @@
 
 using namespace std;
 
-struct HubunganLayanan
-{
+struct HubunganLayanan{
     int jumlahPerjalanan;
     string tanggalTerakhir;
 };
 
-typedef HubunganLayanan infotypeHL;              // variabel alias untuk info
-typedef struct elmHubunganLayanan *addressHL;    // variabel alias untuk pointer
+typedef HubunganLayanan infotypeHL;
+typedef struct elmHubunganLayanan *addressHL;
 
-// kerangka dari elemen list
-struct elmHubunganLayanan
-{
+struct elmHubunganLayanan{
     infotypeHL info;
     addressHL next;
-    addressP child;                              // pointer ke elemen penumpang
+    addressP child;
 };
 
-// kerangka dari list
-struct ListHubunganLayanan
-{
+struct ListHubunganLayanan{
     addressHL first;
 };
 
-// pengecekan apakah list kosong
 bool isEmpty(ListHubunganLayanan LHL);
 /* I.S. list LHL terdefinisi
    F.S. true jika list kosong dan false jika tidak kosong */
 
-// pembuatan list kosong
 void CreateList(ListHubunganLayanan &LHL);
 /* I.S. ~
    F.S. terbentuk list kosong */
 
-// manajemen memori
 addressHL createElemen(infotypeHL x, addressP pPenumpang);
 /* I.S. info hubungan layanan x dan alamat penumpang terdefinisi
    F.S. mengembalikan alamat elemen hubungan layanan berisi x, next NULL, dan menunjuk pPenumpang */
@@ -48,12 +40,10 @@ void dealokasi(addressHL &P);
 /* I.S. pointer P terdefinisi
    F.S. elemen hubungan layanan di-dealokasi; elemen penumpang yang ditunjuk tidak ikut dihapus */
 
-// pencarian sebuah elemen list
 addressHL findElm(ListHubunganLayanan LHL, string idPenumpang);
 /* I.S. list LHL milik driver dan ID penumpang terdefinisi
    F.S. mengembalikan alamat elemen hubungan layanan yang cocok atau NULL jika tidak ditemukan */
 
-// penambahan elemen *
 void insertFirst(ListHubunganLayanan &LHL, addressHL P);
 /* I.S. terdefinisi list LHL yang mungkin kosong dan elemen list P
    F.S. menempatkan elemen beralamat P pada awal list */
@@ -66,7 +56,6 @@ void insertLast(ListHubunganLayanan &LHL, addressHL P);
 /* I.S. terdefinisi list LHL yang mungkin kosong dan elemen list P
    F.S. menempatkan elemen beralamat P pada akhir list */
 
-// penghapusan sebuah elemen
 void deleteFirst(ListHubunganLayanan &LHL, addressHL &P);
 /* I.S. terdefinisi list LHL yang mungkin kosong dan elemen list P
    F.S. P adalah alamat dari elemen pertama list

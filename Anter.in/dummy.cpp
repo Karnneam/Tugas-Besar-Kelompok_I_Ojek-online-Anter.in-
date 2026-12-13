@@ -1,8 +1,6 @@
 #include "dummy.h"
 
-static void tambahRelasiDummy(ListDriver &LD, ListPenumpang LP,
-    const string &idDriver, const string &idPenumpang,
-    int jumlahPerjalanan, const string &tanggalTerakhir){
+ void tambahRelasiDummy(ListDriver &LD, ListPenumpang LP, const string &idDriver, const string &idPenumpang, int jumlahPerjalanan, const string &tanggalTerakhir){
     addressD D = findElm(LD,idDriver);
     addressP P = findElm(LP,idPenumpang);
     if (D != nullptr && P != nullptr){
@@ -44,9 +42,6 @@ void dummyPesanan(ListDriver &LD, BST &T){
     int urutan = 0;
     addressD D = LD.first;
     addressHL R;
-
-    // satu pesanan untuk setiap perjalanan pada hubungan layanan,
-    // sehingga jumlah perjalanan di MLL sama dengan jumlah pesanan di BST
     while (D != nullptr){
         R = D->LHL.first;
         while (R != nullptr){

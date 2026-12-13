@@ -5,7 +5,7 @@
 
 using namespace std;
 
-/* ---------- fungsi bantu (juga dipakai oleh bonus) ---------- */
+/* ---------- fungsi bantu ---------- */
 
 int totalPerjalananDriver(addressD D);
 /* I.S. driver D terdefinisi (boleh NULL)
@@ -18,10 +18,6 @@ int totalTarif(addressNodePesanan root);
 int totalTarifDriver(addressNodePesanan root, string idDriver);
 /* I.S. terdefinisi root BST dan ID driver
    F.S. mengembalikan jumlah tarif seluruh pesanan milik driver tersebut */
-
-int jumlahPesananDriver(addressNodePesanan root, string idDriver);
-/* I.S. terdefinisi root BST dan ID driver
-   F.S. mengembalikan banyaknya pesanan milik driver tersebut di BST */
 
 /* ---------- fungsional khusus ---------- */
 

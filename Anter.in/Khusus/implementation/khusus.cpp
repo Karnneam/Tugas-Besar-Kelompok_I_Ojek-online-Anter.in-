@@ -1,6 +1,6 @@
 #include "../header/khusus.h"
 
-const int POTONGAN_APLIKASI = 5;     // persen
+const int POTONGAN_APLIKASI = 5;
 
 /* ---------- fungsi bantu ---------- */
 
@@ -37,19 +37,7 @@ int totalTarifDriver(addressNodePesanan root, string idDriver){
     return hasil;
 }
 
-int jumlahPesananDriver(addressNodePesanan root, string idDriver){
-    int hasil = 0;
-    if (root != nullptr){
-        if (root->info.idDriver == idDriver){
-            hasil = 1;
-        }
-        hasil = hasil + jumlahPesananDriver(root->left, idDriver)
-                      + jumlahPesananDriver(root->right, idDriver);
-    }
-    return hasil;
-}
-
-static void tampilDriverTersedia(ListDriver LD){
+ void tampilDriverTersedia(ListDriver LD){
     addressD D = LD.first;
     cout << "Pengemudi tersedia:\n";
     while (D != nullptr){
@@ -59,7 +47,7 @@ static void tampilDriverTersedia(ListDriver LD){
     }
 }
 
-static void tampilPenumpangTersedia(ListPenumpang LP){
+ void tampilPenumpangTersedia(ListPenumpang LP){
     addressP P = LP.first;
     cout << "Penumpang tersedia:\n";
     while (P != nullptr){
@@ -70,7 +58,7 @@ static void tampilPenumpangTersedia(ListPenumpang LP){
 
 /* ---------- 1 & 2. pemesanan perjalanan, simpan ke BST ---------- */
 
-static void prosesPesanan(addressD D, addressP P, BST &T){
+ void prosesPesanan(addressD D, addressP P, BST &T){
     infotypeBST x;
     infotypeHL hl;
     addressHL R;
@@ -92,19 +80,17 @@ static void prosesPesanan(addressD D, addressP P, BST &T){
     cout << "Jarak (km)              : ";
     cin >> x.jarak;
 
-    valid = (!cin.fail() && x.jarak > 0);
+    valid = (x.jarak > 0);
     if (valid){
         x.tarif = hitungTarif(x.jarak);
         cout << "Tarif (otomatis)        : Rp " << x.tarif << "\n";
         cout << "\n>> Perjalanan selesai <<\n";
         cout << "Rating perjalanan (0-5) : ";
         cin >> x.ratingPerjalanan;
-        valid = (!cin.fail() && x.ratingPerjalanan >= 0 && x.ratingPerjalanan <= 5);
+        valid = (x.ratingPerjalanan >= 0 && x.ratingPerjalanan <= 5);
     }
 
     if (!valid){
-        cin.clear();
-        cin.ignore(1000, '\n');
         cout << "Input tidak valid (jarak harus > 0, rating 0 - 5). Pemesanan dibatalkan.\n";
     } else {
         // hubungan layanan driver - penumpang (dibuat dulu jika belum ada)

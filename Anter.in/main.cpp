@@ -4,10 +4,9 @@
 
 using namespace std;
 
-int main()
+int main(){
 /* I.S. program mulai dijalankan
    F.S. data dummy dimuat dan menu utama dijalankan */
-{
     ListDriver LD = {};
     ListPenumpang LP = {};
     BST T = {};

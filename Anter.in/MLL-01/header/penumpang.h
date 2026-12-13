@@ -5,40 +5,32 @@
 
 using namespace std;
 
-struct Penumpang
-{
+struct Penumpang{
     string idPenumpang;
     string nama;
     string noTelepon;
 };
 
-typedef Penumpang infotypeP;                   // variabel alias untuk info
-typedef struct elmPenumpang *addressP;        // variabel alias untuk pointer
+typedef Penumpang infotypeP;
+typedef struct elmPenumpang *addressP;
 
-// kerangka dari elemen list
-struct elmPenumpang
-{
+struct elmPenumpang{
     infotypeP info;
     addressP next;
 };
 
-// kerangka dari list
-struct ListPenumpang
-{
+struct ListPenumpang{
     addressP first;
 };
 
-// pengecekan apakah list kosong
 bool isEmpty(ListPenumpang LP);
 /* I.S. list LP terdefinisi
    F.S. true jika list kosong dan false jika tidak kosong */
 
-// pembuatan list kosong
 void CreateList(ListPenumpang &LP);
 /* I.S. ~
    F.S. terbentuk list kosong */
 
-// manajemen memori
 addressP createElemen(infotypeP x);
 /* I.S. info penumpang x terdefinisi
    F.S. mengembalikan alamat elemen berisi x dengan next NULL */
@@ -47,12 +39,10 @@ void dealokasi(addressP &P);
 /* I.S. pointer P terdefinisi
    F.S. memori yang digunakan P dikembalikan ke sistem */
 
-// pencarian sebuah elemen list
 addressP findElm(ListPenumpang LP, string idPenumpang);
 /* I.S. list LP dan ID penumpang terdefinisi
    F.S. mengembalikan alamat elemen penumpang yang cocok atau NULL jika tidak ditemukan */
 
-// penambahan elemen *
 void insertFirst(ListPenumpang &LP,addressP P);
 /* I.S. terdefinisi list LP yang mungkin kosong dan elemen list P
    F.S. menempatkan elemen beralamat P pada awal list */
@@ -65,7 +55,6 @@ void insertLast(ListPenumpang &LP, addressP P);
 /* I.S. terdefinisi list LP yang mungkin kosong dan elemen list P
    F.S. menempatkan elemen beralamat P pada akhir list */
 
-// penghapusan sebuah elemen
 void deleteFirst(ListPenumpang &LP, addressP &P);
 /* I.S. terdefinisi list LP yang mungkin kosong dan elemen list P
    F.S. P adalah alamat dari elemen pertama list

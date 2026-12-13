@@ -1,15 +1,14 @@
 #include "../header/pesananBST.h"
 
 void printInfo(addressNodePesanan P){
-    if (P == nullptr){
-        return;
+    if (P != nullptr){
+        cout << "Jarak " << P->info.jarak << " km"
+             << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
+             << " | " << P->info.tanggal
+             << " | " << P->info.lokasiJemput << " -> " << P->info.lokasiTujuan
+             << " | Rp " << P->info.tarif
+             << " | rating " << P->info.ratingPerjalanan << "\n";
     }
-    cout << "Jarak " << P->info.jarak << " km"
-         << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
-         << " | " << P->info.tanggal
-         << " | " << P->info.lokasiJemput << " -> " << P->info.lokasiTujuan
-         << " | Rp " << P->info.tarif
-         << " | rating " << P->info.ratingPerjalanan << "\n";
 }
 
 void deleteNode(BST &T, addressNodePesanan &P){

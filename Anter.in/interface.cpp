@@ -1,31 +1,8 @@
 #include "interface.h"
 
-/* ---------- fungsi bantu (hanya dipakai di file ini) ---------- */
-
-static int ambilPilihan(){
-    int pilih;
-    cout << "Pilih : ";
-    cin >> pilih;
-    if (cin.fail()){
-        if (cin.eof()){
-            pilih = 0;
-        } else {
-            pilih = -1;
-        }
-        cin.clear();
-        cin.ignore(1000, '\n');
-    }
-    return pilih;
-}
-
-static void bersihkanInput(){
-    cin.clear();
-    cin.ignore(1000, '\n');
-}
-
 /* ----- Pengemudi (parent) ----- */
 
-static void aksiTambahDriver(ListDriver &LD, int posisi){
+ void aksiTambahDriver(ListDriver &LD, int posisi){
     infotypeD x;
     addressD P;
     addressD Prec = nullptr;
@@ -48,9 +25,9 @@ static void aksiTambahDriver(ListDriver &LD, int posisi){
     }
 
     if (lanjut){
+        x.rating = 0;
         inputData(x);
-        if (cin.fail() || x.rating < 0 || x.rating > 5){
-            bersihkanInput();
+        if (x.rating < 0 || x.rating > 5){
             cout << "Input tidak valid (rating harus 0 - 5).\n";
         } else if (findElm(LD, x.idDriver) != nullptr){
             cout << "ID driver " << x.idDriver << " sudah dipakai.\n";
@@ -68,7 +45,7 @@ static void aksiTambahDriver(ListDriver &LD, int posisi){
     }
 }
 
-static void aksiHapusDriver(ListDriver &LD, int posisi){
+ void aksiHapusDriver(ListDriver &LD, int posisi){
     addressD P = nullptr;
     addressD Prec = nullptr;
     string idPrec;
@@ -104,7 +81,7 @@ static void aksiHapusDriver(ListDriver &LD, int posisi){
     }
 }
 
-static void aksiCariDriver(ListDriver LD){
+ void aksiCariDriver(ListDriver LD){
     string id;
     addressD P;
 
@@ -126,7 +103,7 @@ static void aksiCariDriver(ListDriver LD){
 
 /* ----- Penumpang (child) ----- */
 
-static void aksiTambahPenumpang(ListPenumpang &LP, int posisi){
+ void aksiTambahPenumpang(ListPenumpang &LP, int posisi){
     infotypeP x;
     addressP P;
     addressP Prec = nullptr;
@@ -166,7 +143,7 @@ static void aksiTambahPenumpang(ListPenumpang &LP, int posisi){
     }
 }
 
-static void aksiHapusPenumpang(ListDriver LD, ListPenumpang &LP, int posisi){
+ void aksiHapusPenumpang(ListDriver LD, ListPenumpang &LP, int posisi){
     addressP target = nullptr;
     addressP Prec = nullptr;
     addressP P = nullptr;
@@ -215,7 +192,7 @@ static void aksiHapusPenumpang(ListDriver LD, ListPenumpang &LP, int posisi){
     }
 }
 
-static void aksiCariPenumpang(ListPenumpang LP){
+ void aksiCariPenumpang(ListPenumpang LP){
     string id;
     addressP P;
 
@@ -234,7 +211,7 @@ static void aksiCariPenumpang(ListPenumpang LP){
 
 /* ----- Hubungan layanan (relasi) ----- */
 
-static addressD pilihDriver(ListDriver LD){
+ addressD pilihDriver(ListDriver LD){
     string id;
     addressD D;
 
@@ -247,7 +224,7 @@ static addressD pilihDriver(ListDriver LD){
     return D;
 }
 
-static void aksiTambahRelasi(ListDriver &LD, ListPenumpang LP, int posisi){
+ void aksiTambahRelasi(ListDriver &LD, ListPenumpang LP, int posisi){
     addressD D = pilihDriver(LD);
     addressP C = nullptr;
     addressHL Prec = nullptr;
@@ -284,9 +261,9 @@ static void aksiTambahRelasi(ListDriver &LD, ListPenumpang LP, int posisi){
         }
     }
     if (lanjut){
+        hl.jumlahPerjalanan = 0;
         inputData(hl);
-        if (cin.fail() || hl.jumlahPerjalanan < 0){
-            bersihkanInput();
+        if (hl.jumlahPerjalanan < 0){
             cout << "Input tidak valid.\n";
         } else {
             R = createElemen(hl, C);
@@ -302,7 +279,7 @@ static void aksiTambahRelasi(ListDriver &LD, ListPenumpang LP, int posisi){
     }
 }
 
-static void aksiHapusRelasi(ListDriver &LD, int posisi){
+ void aksiHapusRelasi(ListDriver &LD, int posisi){
     addressD D = pilihDriver(LD);
     addressHL Prec = nullptr;
     addressHL R = nullptr;
@@ -339,7 +316,7 @@ static void aksiHapusRelasi(ListDriver &LD, int posisi){
     }
 }
 
-static void aksiCariRelasi(ListDriver LD){
+ void aksiCariRelasi(ListDriver LD){
     addressD D = pilihDriver(LD);
     addressHL R;
     string idPenumpang;
@@ -363,12 +340,13 @@ static void aksiCariRelasi(ListDriver LD){
 
 /* ----- Pesanan perjalanan (BST) ----- */
 
-static void aksiTambahPesanan(BST &T){
+ void aksiTambahPesanan(BST &T){
     infotypeBST x;
 
+    x.jarak = 0;
+    x.ratingPerjalanan = -1;
     inputData(x);
-    if (cin.fail() || x.jarak <= 0 || x.ratingPerjalanan < 0 || x.ratingPerjalanan > 5){
-        bersihkanInput();
+    if (x.jarak <= 0 || x.ratingPerjalanan < 0 || x.ratingPerjalanan > 5){
         cout << "Input tidak valid (jarak harus > 0, rating 0 - 5).\n";
     } else {
         insertNode(T, createElemen(x));
@@ -376,49 +354,39 @@ static void aksiTambahPesanan(BST &T){
     }
 }
 
-static void aksiHapusPesanan(BST &T){
-    float jarak;
+ void aksiHapusPesanan(BST &T){
+    float jarak = 0;
     addressNodePesanan P;
 
     cout << "Jarak pesanan yang dihapus (km) : ";
     cin >> jarak;
-    if (cin.fail()){
-        bersihkanInput();
-        cout << "Input tidak valid.\n";
+    P = findNode(T, jarak);
+    if (P == nullptr){
+        cout << "Pesanan dengan jarak " << jarak << " km tidak ditemukan.\n";
     } else {
-        P = findNode(T, jarak);
-        if (P == nullptr){
-            cout << "Pesanan dengan jarak " << jarak << " km tidak ditemukan.\n";
-        } else {
-            cout << "Pesanan yang dihapus:\n";
-            printInfo(P);
-            deleteNodeByKey(T, jarak);
-            cout << "Pesanan berhasil dihapus.\n";
-        }
+        cout << "Pesanan yang dihapus:\n";
+        printInfo(P);
+        deleteNodeByKey(T, jarak);
+        cout << "Pesanan berhasil dihapus.\n";
     }
 }
 
-static void aksiCariPesanan(BST T){
-    float jarak;
+ void aksiCariPesanan(BST T){
+    float jarak = 0;
     addressNodePesanan P;
 
     cout << "Jarak pesanan yang dicari (km) : ";
     cin >> jarak;
-    if (cin.fail()){
-        bersihkanInput();
-        cout << "Input tidak valid.\n";
+    P = findNode(T, jarak);
+    if (P == nullptr){
+        cout << "Pesanan dengan jarak " << jarak << " km tidak ditemukan.\n";
     } else {
-        P = findNode(T, jarak);
-        if (P == nullptr){
-            cout << "Pesanan dengan jarak " << jarak << " km tidak ditemukan.\n";
-        } else {
-            cout << "Pesanan ditemukan:\n";
-            printInfo(P);
-        }
+        cout << "Pesanan ditemukan:\n";
+        printInfo(P);
     }
 }
 
-static void aksiTraversal(BST T, int jenis){
+ void aksiTraversal(BST T, int jenis){
     if (isEmpty(T)){
         cout << "BST masih kosong.\n";
     } else if (jenis == 1){
@@ -433,7 +401,7 @@ static void aksiTraversal(BST T, int jenis){
     }
 }
 
-static void aksiInfoPesanan(BST T){
+ void aksiInfoPesanan(BST T){
     if (isEmpty(T)){
         cout << "BST masih kosong.\n";
     } else {
@@ -448,7 +416,7 @@ static void aksiInfoPesanan(BST T){
 
 /* ----- fitur khusus ----- */
 
-static void aksiTampilPesananBST(BST T){
+ void aksiTampilPesananBST(BST T){
     if (isEmpty(T)){
         cout << "Belum ada pesanan perjalanan di BST.\n";
     } else {
@@ -462,7 +430,7 @@ void menu(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu utama ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "================================================"<< endl;
@@ -471,16 +439,12 @@ void menu(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Exit                                    ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
-            // =================================
             menuFiturUmum(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
-            // =================================
             menuFiturKhusus(LD,LP,T);
             break;
         case 0:
@@ -495,7 +459,7 @@ void menuFiturUmum(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "||        Fitur Umum                          ||"<< endl;
@@ -507,26 +471,18 @@ void menuFiturUmum(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Kembali                                 ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 3:
-            // tambahkan codemu disini
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 4:
-            // tambahkan codemu disini
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 0:
@@ -542,7 +498,7 @@ void menuFiturUmumDriver(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu pengemudi ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "||        Fitur Umum Pengemudi                ||"<< endl;
@@ -558,62 +514,46 @@ void menuFiturUmumDriver(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Kembali                                 ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
             aksiTambahDriver(LD, 1);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
             aksiTambahDriver(LD, 2);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 3:
-            // tambahkan codemu disini
             aksiTambahDriver(LD, 3);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 4:
-            // tambahkan codemu disini
             aksiHapusDriver(LD, 1);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 5:
-            // tambahkan codemu disini
             aksiHapusDriver(LD, 2);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 6:
-            // tambahkan codemu disini
             aksiHapusDriver(LD, 3);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 7:
-            // tambahkan codemu disini
             aksiCariDriver(LD);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 8:
-            // tambahkan codemu disini
             printInfo(LD);
             system("pause");
-            // =================================
             menuFiturUmumDriver(LD,LP,T);
             break;
         case 0:
@@ -629,7 +569,7 @@ void menuFiturUmumPenumpang(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu penumpang ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "||        Fitur Umum Penumpang                ||"<< endl;
@@ -645,62 +585,46 @@ void menuFiturUmumPenumpang(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Kembali                                 ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
             aksiTambahPenumpang(LP, 1);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
             aksiTambahPenumpang(LP, 2);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 3:
-            // tambahkan codemu disini
             aksiTambahPenumpang(LP, 3);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 4:
-            // tambahkan codemu disini
             aksiHapusPenumpang(LD, LP, 1);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 5:
-            // tambahkan codemu disini
             aksiHapusPenumpang(LD, LP, 2);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 6:
-            // tambahkan codemu disini
             aksiHapusPenumpang(LD, LP, 3);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 7:
-            // tambahkan codemu disini
             aksiCariPenumpang(LP);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 8:
-            // tambahkan codemu disini
             printInfo(LP);
             system("pause");
-            // =================================
             menuFiturUmumPenumpang(LD,LP,T);
             break;
         case 0:
@@ -716,7 +640,7 @@ void menuFiturUmumLayanan(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu hubungan layanan ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "||        Fitur Umum Hubungan Layanan         ||"<< endl;
@@ -732,62 +656,46 @@ void menuFiturUmumLayanan(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Kembali                                 ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
             aksiTambahRelasi(LD, LP, 1);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
             aksiTambahRelasi(LD, LP, 2);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 3:
-            // tambahkan codemu disini
             aksiTambahRelasi(LD, LP, 3);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 4:
-            // tambahkan codemu disini
             aksiHapusRelasi(LD, 1);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 5:
-            // tambahkan codemu disini
             aksiHapusRelasi(LD, 2);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 6:
-            // tambahkan codemu disini
             aksiHapusRelasi(LD, 3);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 7:
-            // tambahkan codemu disini
             aksiCariRelasi(LD);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 8:
-            // tambahkan codemu disini
             printInfo(LD);
             system("pause");
-            // =================================
             menuFiturUmumLayanan(LD,LP,T);
             break;
         case 0:
@@ -803,7 +711,7 @@ void menuFiturUmumPesanan(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu pesanan perjalanan ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "||        Fitur Umum Pesanan Perjalanan (BST) ||"<< endl;
@@ -819,55 +727,41 @@ void menuFiturUmumPesanan(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Kembali                                 ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
             aksiTambahPesanan(T);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
             aksiHapusPesanan(T);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 3:
-            // tambahkan codemu disini
             aksiCariPesanan(T);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 4:
-            // tambahkan codemu disini
             aksiTraversal(T, 1);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 5:
-            // tambahkan codemu disini
             aksiTraversal(T, 2);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 6:
-            // tambahkan codemu disini
             aksiTraversal(T, 3);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 7:
-            // tambahkan codemu disini
             aksiInfoPesanan(T);
             system("pause");
-            // =================================
             menuFiturUmumPesanan(LD,LP,T);
             break;
         case 0:
@@ -883,7 +777,7 @@ void menuFiturKhusus(ListDriver &LD, ListPenumpang &LP, BST &T)
    F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
-    int pilih;
+    int pilih = 0;
     cout<< "================================================"<< endl;
     cout<< "||      Anter.in - Ojek Online                ||"<< endl;
     cout<< "||        Fitur Khusus                        ||"<< endl;
@@ -902,34 +796,26 @@ void menuFiturKhusus(ListDriver &LD, ListPenumpang &LP, BST &T)
     cout<< "================================================"<< endl;
     cout<< "|| 0. Kembali                                 ||"<< endl;
     cout<< "================================================"<< endl;
-    pilih = ambilPilihan();
+    cout<< "Pilih : "; cin>>pilih;
     switch(pilih) {
         case 1:
-            // tambahkan codemu disini
             pesanPerjalanan(LD, LP, T);
             system("pause");
-            // =================================
             menuFiturKhusus(LD,LP,T);
             break;
         case 2:
-            // tambahkan codemu disini
             aksiTampilPesananBST(T);
             system("pause");
-            // =================================
             menuFiturKhusus(LD,LP,T);
             break;
         case 3:
-            // tambahkan codemu disini
             tampilDriverPendapatanTerbanyak(LD, T);
             system("pause");
-            // =================================
             menuFiturKhusus(LD,LP,T);
             break;
         case 4:
-            // tambahkan codemu disini
             tampilTotalPendapatanAplikasi(T);
             system("pause");
-            // =================================
             menuFiturKhusus(LD,LP,T);
             break;
         case 0:
