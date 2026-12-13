@@ -26,14 +26,7 @@
 
     if (lanjut){
         x.rating = 0;
-        cout << "ID driver         : ";
-        cin >> x.idDriver;
-        while (findElm(LD, x.idDriver) != nullptr){
-            cout << "ID driver sudah ada, tulis ID yang lainnya.\n";
-            cout << "ID driver         : ";
-            cin >> x.idDriver;
-        }
-        inputData(x, true);
+        inputData(LD, x);
         if (x.rating < 0 || x.rating > 5){
             cout << "Input tidak valid (rating harus 0 - 5).\n";
         } else {
@@ -131,20 +124,16 @@
     }
 
     if (lanjut){
-        inputData(x);
-        if (findElm(LP, x.idPenumpang) != nullptr){
-            cout << "ID penumpang " << x.idPenumpang << " sudah dipakai.\n";
+        inputData(LP, x);
+        P = createElemen(x);
+        if (posisi == 1){
+            insertFirst(LP, P);
+        } else if (posisi == 2){
+            insertAfter(LP, Prec, P);
         } else {
-            P = createElemen(x);
-            if (posisi == 1){
-                insertFirst(LP, P);
-            } else if (posisi == 2){
-                insertAfter(LP, Prec, P);
-            } else {
-                insertLast(LP, P);
-            }
-            cout << "Penumpang " << x.nama << " berhasil ditambahkan.\n";
+            insertLast(LP, P);
         }
+        cout << "Penumpang " << x.nama << " berhasil ditambahkan.\n";
     }
 }
 

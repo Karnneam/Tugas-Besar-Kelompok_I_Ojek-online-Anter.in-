@@ -8,6 +8,14 @@ addressD findElm(ListDriver LD, string idDriver){
     return P;
 }
 
+addressD findByNoKendaraan(ListDriver LD, string noKendaraan){
+    addressD P = LD.first;
+    while (P != nullptr && P->info.noKendaraan != noKendaraan){
+        P = P->next;
+    }
+    return P;
+}
+
 void deleteFirst(ListDriver &LD, addressD &P){
     P = LD.first;
     if (P != nullptr){
@@ -87,8 +95,24 @@ bool isReferenced(ListDriver LD, addressP child){
     return false;
 }
 
-void inputData(infotypeD &data, bool skipId){
-    if (!skipId){
+void inputData(infotypeD &data){
+    cout << "ID driver         : ";
+    cin >> data.idDriver;
+    cout << "Nama              : ";
+    cin >> data.nama;
+    cout << "Nomor kendaraan   : ";
+    cin >> data.noKendaraan;
+    cout << "Jenis kendaraan   : ";
+    cin >> data.jenisKendaraan;
+    cout << "Rating (0 - 5)    : ";
+    cin >> data.rating;
+}
+
+void inputData(ListDriver LD, infotypeD &data){
+    cout << "ID driver         : ";
+    cin >> data.idDriver;
+    while (findElm(LD, data.idDriver) != nullptr){
+        cout << "ID driver sudah ada, tulis ID yang lainnya.\n";
         cout << "ID driver         : ";
         cin >> data.idDriver;
     }
@@ -96,6 +120,11 @@ void inputData(infotypeD &data, bool skipId){
     cin >> data.nama;
     cout << "Nomor kendaraan   : ";
     cin >> data.noKendaraan;
+    while (findByNoKendaraan(LD, data.noKendaraan) != nullptr){
+        cout << "Nomor kendaraan sudah ada, tulis nomor kendaraan yang lainnya.\n";
+        cout << "Nomor kendaraan   : ";
+        cin >> data.noKendaraan;
+    }
     cout << "Jenis kendaraan   : ";
     cin >> data.jenisKendaraan;
     cout << "Rating (0 - 5)    : ";

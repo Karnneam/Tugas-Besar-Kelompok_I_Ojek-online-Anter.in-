@@ -81,4 +81,8 @@ void inputData(infotypeP &data);
 /* I.S. ~
    F.S. meminta data penumpang dari user */
 
+void inputData(ListPenumpang LP, infotypeP &data);
+/* I.S. list LP terdefinisi
+   F.S. meminta data penumpang dari user dengan validasi ID penumpang unik */
+
 #endif // PENUMPANG_H_INCLUDED

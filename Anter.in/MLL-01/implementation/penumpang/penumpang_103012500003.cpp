@@ -64,3 +64,17 @@ void inputData(infotypeP &data){
     cout << "No. telepon   : ";
     cin >> data.noTelepon;
 }
+
+void inputData(ListPenumpang LP, infotypeP &data){
+    cout << "ID penumpang  : ";
+    cin >> data.idPenumpang;
+    while (findElm(LP, data.idPenumpang) != nullptr){
+        cout << "ID penumpang sudah ada, tulis ID yang lainnya.\n";
+        cout << "ID penumpang  : ";
+        cin >> data.idPenumpang;
+    }
+    cout << "Nama          : ";
+    cin >> data.nama;
+    cout << "No. telepon   : ";
+    cin >> data.noTelepon;
+}
