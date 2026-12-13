@@ -1,6 +1,6 @@
 #include "../header/pesananBST.h"
 
-void showInfo(addressNodePesanan P){
+void printInfo(addressNodePesanan P){
     if (P != nullptr){
         cout << "Jarak " << P->info.jarak << " km"
              << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
