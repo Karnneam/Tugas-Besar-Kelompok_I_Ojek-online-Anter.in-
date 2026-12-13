@@ -72,14 +72,14 @@ void deleteNodeByKey(BST &T, float jarak){
 void inOrder(addressNodePesanan root){
     if (root != nullptr){
         inOrder(root->left);
-        printInfo(root);
+        showInfo(root);
         inOrder(root->right);
     }
 }
 
 void preOrder(addressNodePesanan root){
     if (root != nullptr){
-        printInfo(root);
+        showInfo(root);
         preOrder(root->left);
         preOrder(root->right);
     }
@@ -89,7 +89,7 @@ void postOrder(addressNodePesanan root){
     if (root != nullptr){
         postOrder(root->left);
         postOrder(root->right);
-        printInfo(root);
+        showInfo(root);
     }
 }
 
