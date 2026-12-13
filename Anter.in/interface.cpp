@@ -26,11 +26,16 @@
 
     if (lanjut){
         x.rating = 0;
-        inputData(x);
+        cout << "ID driver         : ";
+        cin >> x.idDriver;
+        while (findElm(LD, x.idDriver) != nullptr){
+            cout << "ID driver sudah ada, tulis ID yang lainnya.\n";
+            cout << "ID driver         : ";
+            cin >> x.idDriver;
+        }
+        inputData(x, true);
         if (x.rating < 0 || x.rating > 5){
             cout << "Input tidak valid (rating harus 0 - 5).\n";
-        } else if (findElm(LD, x.idDriver) != nullptr){
-            cout << "ID driver " << x.idDriver << " sudah dipakai.\n";
         } else {
             P = createElemen(x);
             if (posisi == 1){

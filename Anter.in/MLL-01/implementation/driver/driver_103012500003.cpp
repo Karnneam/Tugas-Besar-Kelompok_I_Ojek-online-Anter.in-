@@ -87,9 +87,11 @@ bool isReferenced(ListDriver LD, addressP child){
     return false;
 }
 
-void inputData(infotypeD &data){
-    cout << "ID driver         : ";
-    cin >> data.idDriver;
+void inputData(infotypeD &data, bool skipId){
+    if (!skipId){
+        cout << "ID driver         : ";
+        cin >> data.idDriver;
+    }
     cout << "Nama              : ";
     cin >> data.nama;
     cout << "Nomor kendaraan   : ";

@@ -89,8 +89,8 @@ bool isReferenced(ListDriver LD,addressP child);
 /* I.S. terdefinisi list driver dan alamat penumpang
    F.S. true jika penumpang masih direferensikan oleh hubungan layanan driver */
 
-void inputData(infotypeD &data);
+void inputData(infotypeD &data, bool skipId = false);
 /* I.S. ~
-   F.S. meminta data driver dari user */
+   F.S. meminta data driver dari user; jika skipId true, ID driver tidak diminta ulang */
 
 #endif // DRIVER_H_INCLUDED
