@@ -98,7 +98,7 @@ int countNode(addressNodePesanan root);
 /* I.S. terdefinisi root BST T
    F.S. mengembalikan jumlah node dalam BST */
 
-void showInfo(addressNodePesanan P);
+void printInfo(addressNodePesanan P);
 /* I.S. node P terdefinisi
    F.S. menampilkan satu record pesanan perjalanan dalam satu baris */
 
