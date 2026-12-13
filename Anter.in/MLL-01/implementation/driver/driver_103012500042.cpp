@@ -1,93 +1,74 @@
 #include "../../header/driver.h"
 
-void deleteFirst(ListDriver &LD, addressD &P){
-    P = LD.first;
-    if (P != nullptr){
-        if (LD.first==LD.last){
-            LD.first = nullptr;
-            LD.last = nullptr;
-        } else {
-            LD.first = P->next;
-            LD.first->prev = nullptr;
-        }
-        P->next=nullptr;
-        P->prev=nullptr;
-    }
+bool isEmpty(ListDriver LD){
+    return LD.first == nullptr;
 }
 
-void deleteLast(ListDriver &LD, addressD &P){
-    P = LD.last;
-    if (P != nullptr){
-        if (LD.first==LD.last){
-            LD.first = nullptr;
-            LD.last = nullptr;
-        } else {
-            LD.last = P->prev;
-            LD.last->next = nullptr;
-        }
-        P->next = nullptr;
-        P->prev = nullptr;
-    }
+void CreateList(ListDriver &LD){
+    LD.first = nullptr;
+    LD.last = nullptr;
 }
 
-void deleteAfter(ListDriver &LD, addressD Prec, addressD &P){
-    if (Prec == nullptr || Prec->next == nullptr){
+addressD createElemen(infotypeD x){
+    addressD P = new elmDriver;
+    P->info = x;
+    P->next = nullptr;
+    P->prev = nullptr;
+    CreateList(P->LHL);
+    return P;
+}
+
+void dealokasi(addressD &P){
+    if (P != nullptr){
+        addressHL Q;
+        while (!isEmpty(P->LHL)){
+            deleteFirst(P->LHL, Q);
+            dealokasi(Q);
+        }
+        delete P;
         P = nullptr;
-    } else {
-        P = Prec->next;
-        if (P == LD.last){
-            LD.last = Prec;
-            Prec->next = nullptr;
-        } else {
-            Prec->next = P->next;
-            P->next->prev = Prec;
-        }
-        P->next = nullptr;
+    }
+}
+
+void insertFirst(ListDriver &LD, addressD P){
+    if (P != nullptr){
         P->prev = nullptr;
-    }
-}
-
-void printInfo(ListDriver LD){
-    if (isEmpty(LD)){
-        cout << "(belum ada data driver)\n";
-    } else {
-        addressD P = LD.first;
-        int no = 1;
-        while (P != nullptr){
-            cout << no << ". [" << P->info.idDriver << "] " << P->info.nama
-                 << " | " << P->info.noKendaraan << " (" << P->info.jenisKendaraan << ")"
-                 << " | rating " << (int)(P->info.rating * 100 + 0.5f)/100.0f << "\n";
-            printInfo(P->LHL);
-            P = P->next;
-            no++;
+        if (isEmpty(LD)){
+            P->next = nullptr;
+            LD.first = P;
+            LD.last = P;
+        } else {
+            P->next = LD.first;
+            LD.first->prev = P;
+            LD.first = P;
         }
     }
 }
 
-bool isReferenced(ListDriver LD, addressP child){
-    addressD D = LD.first;
-    while (D != nullptr){
-        addressHL R = D->LHL.first;
-        while (R != nullptr){
-            if (R->child == child){
-                return true;
-            }
-            R=R->next;
+void insertLast(ListDriver &LD, addressD P){
+    if (P != nullptr){
+        P->next = nullptr;
+        if (isEmpty(LD)){
+            P->prev = nullptr;
+            LD.first = P;
+            LD.last = P;
+        } else {
+            P->prev = LD.last;
+            LD.last->next = P;
+            LD.last = P;
         }
-        D=D->next;
     }
-    return false;
 }
 
-void inputData(infotypeD &data){
-    cout << "ID driver         : ";
-    cin >> data.idDriver;
-    cout << "Nama              : ";
-    cin >> data.nama;
-    cout << "Nomor kendaraan   : ";
-    cin >> data.noKendaraan;
-    cout << "Jenis kendaraan   : ";
-    cin >> data.jenisKendaraan;
-    cout << "Rating (0 - 5)    : ";
-    cin >> data.rating;
+void insertAfter(ListDriver &LD, addressD Prec, addressD P){
+    if (Prec != nullptr && P != nullptr){
+        if (Prec == LD.last){
+            insertLast(LD, P);
+        } else {
+            P->next = Prec->next;
+            P->prev = Prec;
+            Prec->next->prev = P;
+            Prec->next = P;
+        }
+    }
 }

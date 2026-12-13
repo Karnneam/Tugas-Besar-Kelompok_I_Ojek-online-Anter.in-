@@ -21,14 +21,6 @@ void dealokasi(addressHL &P){
     P = nullptr;
 }
 
-addressHL findElm(ListHubunganLayanan LHL, string idPenumpang){
-    addressHL P = LHL.first;
-    while (P != nullptr && (P->child == nullptr || P->child->info.idPenumpang != idPenumpang)){
-        P=P->next;
-    }
-    return P;
-}
-
 void insertFirst(ListHubunganLayanan &LHL, addressHL P){
     if (P != nullptr){
         P->next =LHL.first;

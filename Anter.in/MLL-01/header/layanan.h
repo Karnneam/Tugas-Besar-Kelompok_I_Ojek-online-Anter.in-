@@ -74,7 +74,7 @@ void deleteAfter(ListHubunganLayanan &LHL, addressHL Prec, addressHL &P);
         yang akan dihapus dan elemen list setelah P akan terhubung
         langsung dengan prec atau tidak ada elemen list setelahnya */
 
-void printInfo(ListHubunganLayanan LHL);
+void showInfo(ListHubunganLayanan LHL);
 /* I.S. terdefinisi list LHL yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 

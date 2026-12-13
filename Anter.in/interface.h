@@ -3,6 +3,7 @@
 #include "MLL-01/header/driver.h"
 #include "BST/header/pesananBST.h"
 #include "Khusus/header/khusus.h"
+#include "Bonus/header/bonus.h"
 
 using namespace std;
 
@@ -33,5 +34,9 @@ void menuFiturUmumPesanan(ListDriver &LD, ListPenumpang &LP, BST &T);
 void menuFiturKhusus(ListDriver &LD, ListPenumpang &LP, BST &T);
 /* I.S. list driver, list penumpang, dan BST terdefinisi
    F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
+
+void menuFiturBonus(ListDriver &LD, ListPenumpang &LP, BST &T);
+/* I.S. list driver, list penumpang, dan BST terdefinisi
+   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
 
 #endif // INTERFACE_H_INCLUDED

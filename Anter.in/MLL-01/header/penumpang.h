@@ -73,7 +73,7 @@ void deleteAfter(ListPenumpang &LP, addressP Prec, addressP &P);
         yang akan dihapus dan elemen list setelah P akan terhubung
         langsung dengan prec atau tidak ada elemen list setelahnya */
 
-void printInfo(ListPenumpang LP);
+void showInfo(ListPenumpang LP);
 /* I.S. terdefinisi list LP yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 

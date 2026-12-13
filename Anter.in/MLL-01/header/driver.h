@@ -81,7 +81,7 @@ void deleteAfter(ListDriver &LD, addressD Prec,addressD &P);
         yang akan dihapus dan elemen list setelah P akan terhubung
         langsung dengan prec atau tidak ada elemen list setelahnya */
 
-void printInfo(ListDriver LD);
+void showInfo(ListDriver LD);
 /* I.S. terdefinisi list LD yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 
