@@ -21,11 +21,11 @@ Arsitektur pada topik tugas besar ini menggunakan multi linked list tipe-01 dan 
 
 ### 1. Multi Linked List Tipe-01
 
-![Images](https://i.imgur.com/iBBVDiM.png)
+![Images](https://i.imgur.com/4CIiXM1.png)
 
 ### 2. Binary Search Tree
 
-![Images](https://i.imgur.com/45lFeWK.png)
+![Images](https://i.imgur.com/D17xRR7.png)
 
 ---
 

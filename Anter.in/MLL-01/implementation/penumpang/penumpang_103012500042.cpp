@@ -15,22 +15,18 @@ addressP createElemen(infotypeP x){
     return P;
 }
 
-void dealokasi(addressP &P){
-    delete P;
-    P = nullptr;
-}
-
-void insertFirst(ListPenumpang &LP, addressP P){
-    if (P != nullptr){
-        P->next = LP.first;
-        LP.first = P;
-    }
-}
-
-void insertAfter(ListPenumpang &LP, addressP Prec, addressP P){
-    if (Prec != nullptr && P != nullptr){
-        P->next = Prec->next;
-        Prec->next = P;
+void printInfo(ListPenumpang LP){
+    if (isEmpty(LP)){
+        cout << "(belum ada data penumpang)\n";
+    } else {
+        addressP P = LP.first;
+        int no = 1;
+        while (P != nullptr){
+            cout << no << ". [" << P->info.idPenumpang << "] " << P->info.nama
+                 << " | Telp: " << P->info.noTelepon << "\n";
+            P = P->next;
+            no++;
+        }
     }
 }
 
