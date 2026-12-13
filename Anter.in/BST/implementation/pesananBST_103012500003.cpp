@@ -1,15 +1,14 @@
 #include "../header/pesananBST.h"
 
-void printInfo(addressNodePesanan P){
-    if (P == nullptr){
-        return;
+void showInfo(addressNodePesanan P){
+    if (P != nullptr){
+        cout << "Jarak " << P->info.jarak << " km"
+             << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
+             << " | " << P->info.tanggal
+             << " | " << P->info.lokasiJemput << " -> " << P->info.lokasiTujuan
+             << " | Rp " << P->info.tarif
+             << " | rating " << P->info.ratingPerjalanan << "\n";
     }
-    cout << "Jarak " << P->info.jarak << " km"
-         << " | " << P->info.idDriver << " -> " << P->info.idPenumpang
-         << " | " << P->info.tanggal
-         << " | " << P->info.lokasiJemput << " -> " << P->info.lokasiTujuan
-         << " | Rp " << P->info.tarif
-         << " | rating " << P->info.ratingPerjalanan << "\n";
 }
 
 void deleteNode(BST &T, addressNodePesanan &P){
@@ -73,14 +72,14 @@ void deleteNodeByKey(BST &T, float jarak){
 void inOrder(addressNodePesanan root){
     if (root != nullptr){
         inOrder(root->left);
-        printInfo(root);
+        showInfo(root);
         inOrder(root->right);
     }
 }
 
 void preOrder(addressNodePesanan root){
     if (root != nullptr){
-        printInfo(root);
+        showInfo(root);
         preOrder(root->left);
         preOrder(root->right);
     }
@@ -90,7 +89,7 @@ void postOrder(addressNodePesanan root){
     if (root != nullptr){
         postOrder(root->left);
         postOrder(root->right);
-        printInfo(root);
+        showInfo(root);
     }
 }
 

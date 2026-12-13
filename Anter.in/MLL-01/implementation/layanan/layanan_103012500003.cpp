@@ -1,5 +1,13 @@
 #include "../../header/layanan.h"
 
+addressHL findElm(ListHubunganLayanan LHL, string idPenumpang){
+    addressHL P = LHL.first;
+    while (P != nullptr && (P->child == nullptr || P->child->info.idPenumpang != idPenumpang)){
+        P=P->next;
+    }
+    return P;
+}
+
 void deleteFirst(ListHubunganLayanan &LHL, addressHL &P){
     P = LHL.first;
     if (P != nullptr){
@@ -34,7 +42,7 @@ void deleteAfter(ListHubunganLayanan &LHL, addressHL Prec, addressHL &P){
     }
 }
 
-void printInfo(ListHubunganLayanan LHL){
+void showInfo(ListHubunganLayanan LHL){
     if (isEmpty(LHL)){
         cout << "    (belum ada penumpang yang dilayani)\n";
     } else {
