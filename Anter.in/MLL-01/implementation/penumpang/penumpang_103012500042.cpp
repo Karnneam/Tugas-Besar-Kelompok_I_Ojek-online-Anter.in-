@@ -1,60 +1,50 @@
 #include "../../header/penumpang.h"
 
-void deleteFirst(ListPenumpang &LP, addressP &P){
-    P = LP.first;
+bool isEmpty(ListPenumpang LP){
+    return LP.first == nullptr;
+}
+
+void CreateList(ListPenumpang &LP){
+    LP.first = nullptr;
+}
+
+addressP createElemen(infotypeP x){
+    addressP P = new elmPenumpang;
+    P->info = x;
+    P->next = nullptr;
+    return P;
+}
+
+void dealokasi(addressP &P){
+    delete P;
+    P = nullptr;
+}
+
+void insertFirst(ListPenumpang &LP, addressP P){
     if (P != nullptr){
-        LP.first = P->next;
-        P->next= nullptr;
+        P->next = LP.first;
+        LP.first = P;
     }
 }
 
-void deleteLast(ListPenumpang &LP, addressP &P){
-    if (isEmpty(LP)){
-        P = nullptr;
-    } else if (LP.first->next==nullptr){
-        deleteFirst(LP, P);
-    } else {
-        addressP Q = LP.first;
-        while (Q->next->next != nullptr){
-            Q = Q->next;
-        }
-        P = Q->next;
-        Q->next =nullptr;
+void insertAfter(ListPenumpang &LP, addressP Prec, addressP P){
+    if (Prec != nullptr && P != nullptr){
+        P->next = Prec->next;
+        Prec->next = P;
     }
 }
 
-void deleteAfter(ListPenumpang &LP, addressP Prec, addressP &P){
-    if (Prec == nullptr || Prec->next== nullptr){
-        P = nullptr;
-    } else {
-        P = Prec->next;
-        Prec->next= P->next;
-        P->next = nullptr;
-    }
-}
-
-/* ---------- Tampil dan input ---------- */
-
-void printInfo(ListPenumpang LP){
-    if (isEmpty(LP)){
-        cout << "(belum ada data penumpang)\n";
-    } else {
-        addressP P = LP.first;
-        int no = 1;
-        while (P != nullptr){
-            cout << no << ". [" << P->info.idPenumpang << "] " << P->info.nama
-                 << " | Telp: " << P->info.noTelepon << "\n";
-            P = P->next;
-            no++;
+void insertLast(ListPenumpang &LP, addressP P){
+    if (P != nullptr){
+        if (isEmpty(LP)){
+            insertFirst(LP, P);
+        } else {
+            addressP Q = LP.first;
+            while (Q->next != nullptr){
+                Q = Q->next;
+            }
+            Q->next = P;
+            P->next = nullptr;
         }
     }
-}
-
-void inputData(infotypeP &data){
-    cout << "ID penumpang  : ";
-    cin >> data.idPenumpang;
-    cout << "Nama          : ";
-    cin >> data.nama;
-    cout << "No. telepon   : ";
-    cin >> data.noTelepon;
 }
